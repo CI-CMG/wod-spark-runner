@@ -10,9 +10,9 @@ of Apache Spark.
 
 ## Installation / Requirements
 
-This project requires a Java Runtime Environment (JRE) of 11 or 17.  Java 21 will not work with this project.  There are multiple sources for a JRE.
+This project requires a Java Runtime Environment (JRE) of version 11.  This is a known limitation that will be resolved in a future update.
 
-If your system does not already have an appropriate version, one common source is to download one from https://adoptium.net/temurin/releases.  This JRE 
+There are multiple sources for a JRE. If your system does not already have an appropriate version, one common source is to download one from https://adoptium.net/temurin/releases.  This JRE 
 can be installed (downloaded) in user space if you do not have sudo permissions.
 
 
