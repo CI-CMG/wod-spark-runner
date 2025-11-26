@@ -276,3 +276,7 @@ venv.bak/
 .mypy_cache/
 
 *.iml
+
+temp/
+resources.tar.gz
+resources/

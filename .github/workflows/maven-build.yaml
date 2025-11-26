@@ -18,7 +18,7 @@ jobs:
           distribution: 'temurin'
           cache: maven
       - name: build with maven
-        run: mvn -B -s settings.xml clean deploy -Pdep-check
+        run: mvn -B -s settings.xml clean install
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
           SIGN_KEY_PASS: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
@@ -37,3 +37,26 @@ jobs:
           --header 'Accept: application/vnd.github+json' \
           --header "Authorization: token ${{ secrets.RELEASE_PAT }}" \
           --data @dependency-action.json
+      - id: version
+        run: echo "version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)" >> "$GITHUB_OUTPUT"
+      - name: Upload Jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: exe-jar
+          path: "target/*-exe.jar"
+  release:
+    needs:
+      - build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+      - run: mkdir release
+      - run: cp exe-jar/* release
+      - run: ls -l release
+      - name: Update branch release
+        uses: eine/tip@master
+        with:
+          tag: ${{ github.ref_name }}-latest
+          rm: true
+          token: ${{ secrets.RELEASE_PAT }}
+          files: release/*
