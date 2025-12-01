@@ -479,6 +479,7 @@
               <createDependencyReducedPom>false</createDependencyReducedPom>
               <finalName>${project.artifactId}-${project.version}-exe</finalName>
               <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                   <mainClass>edu.colorado.cires.wod.spark.runner.Runner</mainClass>
                 </transformer>
