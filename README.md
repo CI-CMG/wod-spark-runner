@@ -107,7 +107,7 @@ Source Parquet files should be in the following structure:
 The most common case will read and write to / from the local file system, generate summary reports, 
 generate JSON test failure files, and generate new Parquet datasets with QC flags added:
 ```bash
-java -jar <path_to>/wod-spark-runner-1.0.0-SNAPSHOT-exe.jar wod-ascii-to-parquet-spark \
+java -jar <path_to>/wod-spark-runner-1.0.0-SNAPSHOT-exe.jar wod-iquod-qc-spark \
   -ib <path_to_parquet_parent_dir> \
   -ob <path_to_output_directory> \
   -ds APB,CTD \
